@@ -1,4 +1,6 @@
 import 'package:authapp/cubit/auth_cubit.dart';
+import 'package:authapp/widgets/custom_elevated_button.dart';
+import 'package:authapp/widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -68,40 +70,17 @@ class _SignInPageState extends State<SignInPage> {
                     ),
                     const SizedBox(height: 6),
 
-                    TextFormField(
-                      controller: BlocProvider.of<AuthCubit>(context).email,
+                    CustomTextField(
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return ('Please Enter Your Email');
+                          return "please put your Email";
                         }
-                        if (!value.contains("@")) {
-                          return ('Please Enter a valid Email');
-                        } else
-                          return null;
                       },
-                      decoration: InputDecoration(
-                        contentPadding: EdgeInsets.symmetric(vertical: 15),
-                        hintText: 'Name@company.com',
-                        hintStyle: TextStyle(color: Color(0xffC4C7D4)),
-                        prefixIcon: Icon(Icons.email_outlined),
-                        prefixIconColor: WidgetStateColor.resolveWith((states) {
-                          if (states.contains(WidgetState.focused)) {
-                            {
-                              return Color(0xff4338CA);
-                            }
-                          } else {
-                            return Color(0xff777587);
-                          }
-                        }),
-
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(color: Color(0xffC9C6DA)),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(color: Color(0xff4338CA)),
-                        ),
-                      ),
+                      textEditingController: BlocProvider.of<AuthCubit>(
+                        context,
+                      ).email,
+                      hintText: 'name@company.com',
+                      prefixIcon: Icon(Icons.email_outlined),
                     ),
                     const SizedBox(height: 16),
                     Row(
@@ -127,84 +106,28 @@ class _SignInPageState extends State<SignInPage> {
                       ],
                     ),
                     const SizedBox(height: 6),
-                    TextFormField(
-                      controller: BlocProvider.of<AuthCubit>(context).password,
-
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return ('Please Enter Your Password');
-                        }
-                        if (value.length < 8) {
-                          return ('Password must be at least 8 characters');
-                        } else
-                          return null;
-                      },
+                    CustomTextField(
                       obscureText: isPasswordHidden,
-                      decoration: InputDecoration(
-                        contentPadding: EdgeInsets.symmetric(vertical: 15),
-                        hintText: '. . . . . . . . .',
-                        hintStyle: TextStyle(
-                          color: Color(0xffC4C7D4),
-                          fontSize: 18,
-                        ),
-                        prefixIcon: Icon(Icons.lock_outline),
-                        prefixIconColor: WidgetStateColor.resolveWith((states) {
-                          if (states.contains(WidgetState.focused)) {
-                            {
-                              return Color(0xff4338CA);
-                            }
-                          } else {
-                            return Color(0xff777587);
-                          }
-                        }),
-                        suffixIcon: IconButton(
-                          onPressed: () {
-                            setState(() {
-                              isPasswordHidden = !isPasswordHidden;
-                            });
-                          },
-                          icon: Icon(
-                            isPasswordHidden
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                          ),
-                        ),
-                        suffixIconColor: Color(0xff777587),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(color: Color(0xffC9C6DA)),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(color: Color(0xff4338CA)),
-                        ),
+                      textEditingController: BlocProvider.of<AuthCubit>(
+                        context,
+                      ).password,
+                      hintText: '.............',
+                      prefixIcon: Icon(Icons.lock_outlined),
+                      suffixIcon: IconButton(
+                        onPressed: () {
+                          setState(() {
+                            isPasswordHidden = !isPasswordHidden;
+                          });
+                        },
+                        icon: isPasswordHidden
+                            ? Icon(Icons.visibility)
+                            : Icon(Icons.visibility_off),
                       ),
                     ),
                     const SizedBox(height: 18),
                     state is AuthLoading
-                        ? CircularProgressIndicator()
-                        : ElevatedButton(
-                            onPressed: () {
-                              BlocProvider.of<AuthCubit>(context).signIn();
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Color(0xff3525CD),
-                              fixedSize: Size(450, 55),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
-
-                            child: Text(
-                              'Sign In',
-                              style: GoogleFonts.manrope(
-                                textStyle: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ),
+                        ? Center(child: CircularProgressIndicator())
+                        : CustomElevatedButton(text: 'SignIn'),
                     const SizedBox(height: 30),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
