@@ -1,0 +1,14 @@
+class EndPoints {
+  static String baseUrl = "https://dummyjson.com/";
+  static String signIn = "auth/login";
+  static String signUp = "users/add";
+}
+
+class ApiKey {
+  static String status = "status";
+  static String errorMessage = "ErrorMessage";
+  static String userName = "username";
+  static String password = "password";
+  static String token = "token";
+  static String id = "id";
+}
