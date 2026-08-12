@@ -4,16 +4,17 @@ class CustomTextField extends StatefulWidget {
   const CustomTextField({
     super.key,
     this.obscureText,
-    required this.textEditingController,
+    this.textEditingController,
     this.validator,
     required this.hintText,
-    required this.prefixIcon,  this.suffixIcon,
+    this.prefixIcon,
+    this.suffixIcon,
   });
   final bool? obscureText;
-  final TextEditingController textEditingController;
+  final TextEditingController? textEditingController;
   final String? Function(String?)? validator;
   final String hintText;
-  final Icon prefixIcon;
+  final Icon? prefixIcon;
   final dynamic suffixIcon;
 
   @override
@@ -28,7 +29,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       validator: widget.validator,
       obscureText: widget.obscureText ?? false,
       decoration: InputDecoration(
-        contentPadding: EdgeInsets.symmetric(vertical: 15),
+        contentPadding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
         hintText: widget.hintText,
         hintStyle: TextStyle(color: Color(0xffC4C7D4), fontSize: 18),
         prefixIcon: widget.prefixIcon,

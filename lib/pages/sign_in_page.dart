@@ -142,7 +142,9 @@ class _SignInPageState extends State<SignInPage> {
                           ),
                         ),
                         TextButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.pushNamed(context, 'signup');
+                          },
                           style: TextButton.styleFrom(padding: EdgeInsets.zero),
                           child: Text(
                             'Sign Up',

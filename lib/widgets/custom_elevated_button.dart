@@ -4,9 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class CustomElevatedButton extends StatelessWidget {
-  const CustomElevatedButton({super.key, required this.text});
+  const CustomElevatedButton({super.key, required this.text, this.onpressed});
   final String text;
-
+  final Function()? onpressed;
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
