@@ -24,7 +24,7 @@ class _SignInPageState extends State<SignInPage> {
           if (state is SignInSuccess) {
             ScaffoldMessenger.of(
               context,
-            ).showSnackBar(SnackBar(content: Text('success')));
+            ).showSnackBar(SnackBar(content: Text('success1')));
           }
           if (state is SignInFailure) {
             ScaffoldMessenger.of(

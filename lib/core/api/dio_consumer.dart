@@ -19,11 +19,12 @@ class DioConsumer extends ApiConsumer {
     String path, {
     dynamic data,
     Map<String, dynamic>? QueryParameters,
+    bool isformdata = false,
   }) async {
     try {
       final response = await dio.delete(
         path,
-        data: data,
+        data: isformdata ? FormData.fromMap(data) : data,
         queryParameters: QueryParameters,
       );
       return response.data;
@@ -81,11 +82,12 @@ class DioConsumer extends ApiConsumer {
     String path, {
     dynamic data,
     Map<String, dynamic>? QueryParameters,
+    bool isformdata = false,
   }) async {
     try {
       final response = await dio.get(
         path,
-        data: data,
+        data: isformdata ? FormData.fromMap(data) : data,
         queryParameters: QueryParameters,
       );
       return response.data;
@@ -143,11 +145,12 @@ class DioConsumer extends ApiConsumer {
     String path, {
     dynamic data,
     Map<String, dynamic>? QueryParameters,
+    bool isformdata = false,
   }) async {
     try {
       final response = await dio.patch(
         path,
-        data: data,
+        data: isformdata ? FormData.fromMap(data) : data,
         queryParameters: QueryParameters,
       );
       return response.data;
@@ -205,11 +208,12 @@ class DioConsumer extends ApiConsumer {
     String path, {
     dynamic data,
     Map<String, dynamic>? QueryParameters,
+    bool isformdata = false,
   }) async {
     try {
       final response = await dio.post(
         path,
-        data: data,
+        data: isformdata ? FormData.fromMap(data) : data,
         queryParameters: QueryParameters,
       );
       return response.data;
