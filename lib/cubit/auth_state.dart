@@ -13,3 +13,14 @@ final class SignInFailure extends AuthState {
 
   SignInFailure({required this.errorMessage});
 }
+
+final class UploadPic extends AuthState {}
+
+final class SignUpSuccess extends AuthState {}
+
+final class SignUpfailure extends AuthState {
+  final String errorMessage;
+
+  SignUpfailure({required this.errorMessage});
+
+}

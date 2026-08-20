@@ -9,6 +9,8 @@ class ApiKey {
   static String errorMessage = "ErrorMessage";
   static String userName = "username";
   static String password = "password";
-  static String token = "token";
+  static String token = "accessToken";
   static String id = "id";
+  static String firstName = 'firstName';
+  static String lastName = 'lastName';
 }

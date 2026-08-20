@@ -24,7 +24,7 @@ class _SignInPageState extends State<SignInPage> {
           if (state is SignInSuccess) {
             ScaffoldMessenger.of(
               context,
-            ).showSnackBar(SnackBar(content: Text('success1')));
+            ).showSnackBar(SnackBar(content: Text('success')));
           }
           if (state is SignInFailure) {
             ScaffoldMessenger.of(
@@ -127,7 +127,11 @@ class _SignInPageState extends State<SignInPage> {
                     const SizedBox(height: 18),
                     state is AuthLoading
                         ? Center(child: CircularProgressIndicator())
-                        : CustomElevatedButton(text: 'SignIn'),
+                        : CustomElevatedButton(
+                            text: 'SignIn',
+                            onpressed: () =>
+                                BlocProvider.of<AuthCubit>(context).signIn(),
+                          ),
                     const SizedBox(height: 30),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
