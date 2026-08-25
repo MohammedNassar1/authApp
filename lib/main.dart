@@ -1,6 +1,7 @@
 import 'package:authapp/Cache/cache_helper.dart';
 import 'package:authapp/core/api/dio_consumer.dart';
 import 'package:authapp/cubit/auth_cubit.dart';
+import 'package:authapp/pages/proflie_page.dart';
 import 'package:authapp/pages/sign_in_page.dart';
 import 'package:authapp/pages/sign_up_page.dart';
 import 'package:dio/dio.dart';
@@ -25,8 +26,9 @@ class authApp extends StatelessWidget {
         routes: {
           'signin': (context) => SignInPage(),
           'signup': (context) => SignUpPage(),
+          'profile': (context) => ProfliePage(),
         },
-        initialRoute: 'signin',
+        initialRoute: 'profile',
       ),
     );
   }
