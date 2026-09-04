@@ -28,7 +28,7 @@ class authApp extends StatelessWidget {
           'signup': (context) => SignUpPage(),
           'profile': (context) => ProfliePage(),
         },
-        initialRoute: 'profile',
+        initialRoute: 'signin',
       ),
     );
   }

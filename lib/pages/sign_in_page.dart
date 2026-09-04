@@ -20,11 +20,13 @@ class _SignInPageState extends State<SignInPage> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: BlocConsumer<AuthCubit, AuthState>(
-        listener: (context, state) {
+        listener: (context, state) async {
           if (state is SignInSuccess) {
             ScaffoldMessenger.of(
               context,
             ).showSnackBar(SnackBar(content: Text('success')));
+            await BlocProvider.of<AuthCubit>(context).get();
+            Navigator.pushNamed(context, 'profile');
           }
           if (state is SignInFailure) {
             ScaffoldMessenger.of(

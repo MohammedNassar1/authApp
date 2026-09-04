@@ -2,6 +2,7 @@ class EndPoints {
   static String baseUrl = "https://dummyjson.com/";
   static String signIn = "auth/login";
   static String signUp = "users/add";
+  static String get = 'auth/me';
 }
 
 class ApiKey {
@@ -13,4 +14,5 @@ class ApiKey {
   static String id = "id";
   static String firstName = 'firstName';
   static String lastName = 'lastName';
+  static String email = 'email';
 }

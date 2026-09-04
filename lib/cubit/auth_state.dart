@@ -22,5 +22,12 @@ final class SignUpfailure extends AuthState {
   final String errorMessage;
 
   SignUpfailure({required this.errorMessage});
-
 }
+
+final class getSuccess extends AuthState {
+  final ProfileModel user;
+
+  getSuccess({required this.user});
+}
+
+final class getFailure extends AuthState {}

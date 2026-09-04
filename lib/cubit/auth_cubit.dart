@@ -2,6 +2,7 @@ import 'package:authapp/Cache/cache_helper.dart';
 import 'package:authapp/core/Errors/service_exception.dart';
 import 'package:authapp/core/api/api_consumer.dart';
 import 'package:authapp/core/api/endpoints.dart';
+import 'package:authapp/models/profile_model.dart';
 import 'package:authapp/models/sign_in_model.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,7 @@ class AuthCubit extends Cubit<AuthState> {
       );
       token = SignInModel.fromjson(response);
       final decodedtoken = JwtDecoder.decode(token!.token);
-      CacheHelper().setData(key: 'token', value: token!.token);
+      CacheHelper().setData(key: ApiKey.token, value: token!.token);
       CacheHelper().setData(key: 'id', value: decodedtoken['id']);
       emit(SignInSuccess());
     } on ServerException catch (e) {
@@ -58,6 +59,16 @@ class AuthCubit extends Cubit<AuthState> {
       emit(SignUpSuccess());
     } on ServerException catch (e) {
       emit(SignUpfailure(errorMessage: e.errorModel.errorMessage!));
+    }
+  }
+
+  get() async {
+    try {
+      emit(AuthLoading());
+      var response = await api.get(EndPoints.get);
+      emit(getSuccess(user: ProfileModel.formjson(response)));
+    } on Exception catch (e) {
+      emit(getFailure());
     }
   }
 }
